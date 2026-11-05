@@ -1,0 +1,34 @@
+{
+  "name": "revidapi-quan-ly-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bộ quản lý shop + văn phòng 3D + công cụ AI bán hàng chạy trên máy, AI qua RevidAPI",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.3",
+    "read-excel-file": "^5.8.6",
+    "pdfjs-dist": "^4.10.38",
+    "mammoth": "^1.8.0",
+    "three": "^0.169.0",
+    "recharts": "3.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.3",
+    "@vitejs/plugin-react-swc": "^3.10.2",
+    "unplugin-auto-import": "^19.3.0",
+    "typescript": "~5.8.3",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.5.6",
+    "autoprefixer": "^10.4.21",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@types/three": "^0.169.0"
+  }
+}
