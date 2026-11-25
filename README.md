@@ -22,7 +22,7 @@ npm run build    # bản tĩnh ở dist/, mở được trên mọi web server
 ```
 Lần mở đầu tiên app tự nạp dữ liệu mẫu (một tiệm bánh) để bạn xem thử ngay. Muốn dùng AI thì bấm **API key** ở góc trên và dán key [RevidAPI](https://revidapi.com).
 
-Muốn bot trả lời khách trên Zalo/Facebook/Telegram rồi đổ khách về đây, cài thêm [revidapi-kenh-chat](https://github.com/Revidapi-com/revidapi-kenh-chat), rồi bấm **Kết nối**.
+Muốn bot trả lời khách trên Zalo/Facebook/Telegram rồi đổ khách về đây, cài thêm [revidapi-kenh-chat](https://github.com/revidapicom/revidapi-kenh-chat), rồi bấm **Kết nối**.
 
 ## Giấy phép
 MIT
