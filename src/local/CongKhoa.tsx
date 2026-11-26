@@ -77,7 +77,7 @@ export default function CongKhoa({ boQua, children }: { boQua?: boolean; childre
     const kq = await kiemKey(k);
     setDangGui(false);
     if (kq === 'dung') { try { localStorage.setItem(KHOA_KEY, k); } catch { /* bỏ qua */ } location.reload(); return; }
-    setLoi(kq === 'sai' ? 'Key không đúng. Lấy lại key ở trang API key của RevidAPI.' : 'Không kết nối được revidapi.com. Kiểm tra mạng rồi thử lại.');
+    setLoi(kq === 'sai' ? 'Key không đúng. Lấy lại key ở trang Cài đặt của RevidAPI.' : 'Không kết nối được revidapi.com. Kiểm tra mạng rồi thử lại.');
   };
 
   return (
@@ -98,7 +98,7 @@ export default function CongKhoa({ boQua, children }: { boQua?: boolean; childre
         <button type="submit" disabled={dangGui} className="h-10 rounded-lg bg-[#2f9e44] text-white font-medium disabled:opacity-60">
           {dangGui ? 'Đang kiểm…' : 'Mở app'}</button>
         <div className="text-xs text-gray-500 flex flex-wrap gap-x-3 gap-y-1">
-          <a href="https://revidapi.com/dashboard/api-keys" target="_blank" rel="noreferrer" className="text-[#2f9e44]">Chưa có key? Lấy ở đây</a>
+          <a href="https://revidapi.com/dashboard/settings" target="_blank" rel="noreferrer" className="text-[#2f9e44]">Chưa có key? Lấy ở đây</a>
           <a href="#/ket-noi" className="text-gray-600 dark:text-gray-300 underline">Nhân viên: đăng nhập bằng tài khoản chủ cấp</a>
         </div>
       </form>

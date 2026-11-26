@@ -2,7 +2,7 @@
 
 Bộ quản lý shop chạy trên trình duyệt: đơn hàng, kho, khách hàng, thu chi, nhân sự, lịch đăng bài và văn phòng 3D. Dữ liệu nằm trên máy bạn (IndexedDB). Công cụ AI chạy qua [RevidAPI](https://revidapi.com).
 
-> **Cần API key RevidAPI để mở app.** Key được kiểm với revidapi.com mỗi lần mở (miễn phí, không trừ credit). Không có key hợp lệ thì app dừng ở màn hình nhập key. Lấy key ở [revidapi.com/dashboard/api-keys](https://revidapi.com/dashboard/api-keys).
+> **Cần API key RevidAPI để mở app.** Key được kiểm với revidapi.com mỗi lần mở (miễn phí, không trừ credit). Không có key hợp lệ thì app dừng ở màn hình nhập key. Lấy key ở [revidapi.com/dashboard/settings](https://revidapi.com/dashboard/settings).
 
 ![Văn phòng 3D](docs/van-phong-3d.jpg)
 
