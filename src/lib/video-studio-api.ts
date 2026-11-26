@@ -9,7 +9,7 @@ import { VND_MOI_CREDIT_NIEM_YET } from './gia-credit';
 
 // Đi qua gateway RevidAPI (/v1): giá và credit được tính phía máy chủ, retry 3x,
 // hoàn khi lỗi, chung queue với ảnh — tất cả server-side. Key = api key user.
-const BASE = import.meta.env.VITE_VIDEO_API_BASE || '/v1';
+const BASE = 'https://revidapi.com/v1';
 
 export interface PriceRow {
   key?: string;

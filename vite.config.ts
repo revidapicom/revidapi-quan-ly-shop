@@ -24,7 +24,6 @@ export default defineConfig({
     react(),
     AutoImport({ imports: [{ react: ['React', 'useState', 'useEffect', 'useMemo', 'useRef', 'useCallback'] }], dts: false }),
   ],
-  define: { 'import.meta.env.VITE_IMAGE_API_BASE': JSON.stringify('https://revidapi.com/v1'), 'import.meta.env.VITE_VIDEO_API_BASE': JSON.stringify('https://revidapi.com/v1') },
   resolve: { alias: { '@': resolve(__dirname, './src') } },
   build: { outDir: 'dist', emptyOutDir: true  },
 });

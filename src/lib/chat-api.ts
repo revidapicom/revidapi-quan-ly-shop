@@ -7,7 +7,7 @@
  */
 import { supabase } from './supabase';
 
-const BASE = import.meta.env.VITE_IMAGE_API_BASE || '/v1';
+const BASE = 'https://revidapi.com/v1';
 
 export interface ChatModel {
   id: string;
@@ -87,8 +87,6 @@ export function anhCua(m: Msg): string[] {
 async function authHeader(): Promise<Record<string, string>> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
-  // Chỉ `vite dev` chưa đăng nhập: dùng khoá thử trong .env.development.local (bản build không có).
-  if (!token && import.meta.env.DEV && import.meta.env.VITE_DEV_KHOA) return { 'x-api-key': import.meta.env.VITE_DEV_KHOA };
   if (!token) throw new Error('Phiên đăng nhập đã hết hạn. Đăng nhập lại giúp mình.');
   return { Authorization: `Bearer ${token}` };
 }

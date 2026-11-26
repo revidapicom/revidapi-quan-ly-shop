@@ -10,15 +10,8 @@
 import { supabase } from './supabase';
 import { ensureUserProfile } from './createProfile';
 
-const TTS_BASE = import.meta.env.VITE_TTS_API_BASE || 'https://tts.revidapi.com';
-
-export interface TtsVoice {
-  id: number;
-  display_name: string;
-  gender: string;
-  language: string;
-  description?: string;
-}
+// Mọi lệnh đi qua RevidAPI, không đổi được bằng biến môi trường.
+const TTS_BASE = 'https://revidapi.com';
 
 export interface VoiceMeta {
   id: number;
@@ -34,7 +27,7 @@ export const TTS_HOST = TTS_BASE;
 
 /** Catalog giọng cao cấp cho thư viện: tên gọn, tags, miền, mô tả, mẫu nghe thử. */
 export async function listVoiceMeta(): Promise<VoiceMeta[]> {
-  const res = await fetch(`${TTS_BASE}/api/v1/voice-library`);
+  const res = await fetch(`${TTS_BASE}/v1/voice-library`);
   const body = await res.json().catch(() => null);
   if (!res.ok) throw new Error(body?.error?.message || `Không tải được thư viện giọng (${res.status})`);
   return (body?.voices ?? []) as VoiceMeta[];
@@ -65,7 +58,9 @@ export async function layApiKey(): Promise<string> {
 export async function layKhoaTaiKhoan(): Promise<string> {
   const { data } = await supabase.auth.getSession();
   const nguoi = data.session?.user;
-  if (!nguoi && import.meta.env.DEV && import.meta.env.VITE_DEV_KHOA) return import.meta.env.VITE_DEV_KHOA;
+  // Bản chạy trên máy: không có tài khoản web, "phiên" chính là API key khách đã dán.
+  const khoaMay = data.session?.access_token;
+  if (!nguoi && typeof khoaMay === 'string' && /^sk_[\x21-\x7e]+$/.test(khoaMay)) return khoaMay;
   if (!nguoi) throw new Error('Phiên đăng nhập đã hết hạn. Đăng nhập lại giúp mình.');
 
   const doc = async () => {
@@ -89,35 +84,6 @@ export async function layKhoaTaiKhoan(): Promise<string> {
     'Tài khoản chưa có API key. Mở tab "API Key & Bảng giá" để tạo, '
     + 'hoặc đăng xuất rồi đăng nhập lại. Nếu vẫn lỗi, báo RevidAPI.',
   );
-}
-
-/** Danh sách giọng cao cấp (ẩn tên nguồn — dùng nhãn công khai). */
-export async function listTtsVoices(): Promise<TtsVoice[]> {
-  const res = await fetch(`${TTS_BASE}/api/v1/voices?engine=revidapi-premium`);
-  const body = await res.json().catch(() => null);
-  if (!res.ok) throw new Error(body?.error?.message || `Không tải được giọng (${res.status})`);
-  const items = (body?.voices ?? []) as TtsVoice[];
-  return items.filter((v) => v && v.id);
-}
-
-export interface HistoryItem {
-  text_preview?: string;
-  characters?: number;
-  credits_used?: number;
-  voice?: string;
-  engine?: string;
-  audio_url?: string;
-  created_at?: string;
-}
-
-/** Lịch sử tạo giọng của tài khoản. */
-export async function listHistory(apiKey: string, limit = 50): Promise<HistoryItem[]> {
-  const res = await fetch(`${TTS_BASE}/api/v1/history?limit=${limit}`, {
-    headers: { 'X-API-Key': apiKey },
-  });
-  const body = await res.json().catch(() => null);
-  if (!res.ok) throw new Error(body?.error?.message || `Không tải được lịch sử (${res.status})`);
-  return (body?.history ?? []) as HistoryItem[];
 }
 
 type PhanHoiLoi = { error?: { message?: string }; detail?: unknown; message?: string } | null;
@@ -151,7 +117,7 @@ export async function taoGiong(input: {
   const than = input.srt
     ? { voice_id: input.voiceId, srt: input.srt, mode: 'timeline', speed }
     : { voice_id: input.voiceId, text: input.text, speed };
-  const res = await fetch('/v1/text-to-speech', {
+  const res = await fetch(`${TTS_BASE}/v1/text-to-speech`, {
     method: 'POST',
     headers: { 'X-API-Key': input.apiKey, 'Content-Type': 'application/json' },
     body: JSON.stringify(than),
@@ -170,7 +136,7 @@ export async function taoGiong(input: {
   while (Date.now() < han) {
     await new Promise((r) => setTimeout(r, nhip));
     nhip = Math.min(2000, Math.round(nhip * 1.6));
-    const tra = await fetch(`/v1/text-to-speech/${jobId}`, { headers: { 'X-API-Key': input.apiKey } });
+    const tra = await fetch(`${TTS_BASE}/v1/text-to-speech/${jobId}`, { headers: { 'X-API-Key': input.apiKey } });
     const t = await tra.json().catch(() => null);
     // 404 = máy chủ giọng đọc khởi động lại và mất job; cổng đã hoàn credit.
     if (tra.status === 404) throw new Error(cauLoi(t, 404));

@@ -161,10 +161,10 @@ export default function KhungLocal({ duong, tieuDe, mo, icon, children }: {
       </header>
       {moKey && (
         <div ref={oKey} className="sticky top-14 z-20 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex flex-wrap items-center gap-2 text-sm">
-          <input type="password" value={key} onChange={(e) => luu(e.target.value)} onBlur={() => { if (key.trim() && key.trim() !== banDau) location.reload(); }} placeholder="Dán API key RevidAPI (sk_…) — chỉ cần cho các mục có nhãn AI"
+          <input type="password" value={key} onChange={(e) => luu(e.target.value)} onBlur={() => { if (key.trim() && key.trim() !== banDau) location.reload(); }} placeholder="Dán API key RevidAPI (sk_…)"
             className="flex-1 min-w-0 basis-60 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950" />
           <a href="https://revidapi.com/dashboard/api-keys" target="_blank" rel="noreferrer" className="text-[#2f9e44]">Lấy key</a>
-          <span className="text-xs text-gray-500 w-full">Key lưu trong trình duyệt máy này, chỉ gửi tới revidapi.com khi bấm nút AI. Đơn hàng, kho, thu chi, CRM chạy không cần key.</span>
+          <span className="text-xs text-gray-500 w-full">Key lưu trong trình duyệt máy này và chỉ gửi tới revidapi.com. App cần key hợp lệ để mở; chỉ các nút có nhãn AI mới trừ credit.</span>
         </div>
       )}
 

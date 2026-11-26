@@ -7,7 +7,7 @@
  */
 import { supabase } from './supabase';
 
-const BASE = import.meta.env.VITE_IMAGE_API_BASE || '/v1';
+const BASE = 'https://revidapi.com/v1';
 
 /**
  * Một bậc giá của model ảnh — kích thước và/hoặc chất lượng, kèm giá THẬT

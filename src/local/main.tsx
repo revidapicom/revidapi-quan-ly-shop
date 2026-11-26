@@ -3,6 +3,7 @@ import { napMau, dangTrong } from '../lib/du-lieu-mau';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import '../index.css';
+import CongKhoa from './CongKhoa';
 import KhungLocal from './KhungLocal';
 import { NHOM_LOCAL, AI_ID, layUng } from './ds';
 import { batDongBo, docKetNoi, tuNoi } from '../lib/dong-bo';
@@ -126,6 +127,7 @@ const boHash = () => { if (LA_DEMO && location.hash.startsWith('#/')) location.r
 boHash(); addEventListener('hashchange', boHash);
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <CongKhoa boQua={LA_DEMO}>
     <Router basename={LA_DEMO ? GOC_DEMO : undefined}>
       <Suspense fallback={<div className="p-8 text-gray-500">Đang mở…</div>}>
         <Routes>
@@ -138,5 +140,6 @@ createRoot(document.getElementById('root')!).render(
         </Routes>
       </Suspense>
     </Router>
+    </CongKhoa>
   </StrictMode>,
 );
