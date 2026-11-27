@@ -79,21 +79,11 @@ export function providerOf(id: string): string {
   return 'Khác';
 }
 
-/**
- * Đơn giá KHÁCH trả cho một credit.
- *
- * Bản trước để `149000 / 2000` = 74,5đ và gắn nhãn "vốn" — đó là giá MÌNH mua
- * credit nguồn, không phải giá khách trả, và không được hiện cho khách. Trang
- * tạo video vì thế báo một video 75 credit là "≈ 5.588₫ vốn" trong khi khách
- * thật sự trả 4.202₫. Nay lấy đúng đơn giá niêm yết từ `gia-credit`.
- */
+/** Đơn giá khách trả cho một credit, lấy từ bảng giá niêm yết (`gia-credit`). */
 export const VND_PER_CREDIT = VND_MOI_CREDIT_NIEM_YET;
 
 // Tỉ lệ đã hỗ trợ khi catalog không khai; không chứa giá dự phòng.
 const KHUNG_HO_TRO: Record<string, string[]> = {
-  'veo3.1-lite': ['16:9', '9:16'],
-  'veo3.1-fast': ['16:9', '9:16'],
-  'veo3.1-omni': ['16:9', '9:16'],
   'grok-i2v': ['9:16', '16:9', '1:1'],
   'kling-2.5-turbo': ['16:9', '9:16'],
   'kling-2.6': ['16:9', '9:16', '1:1'],
@@ -101,12 +91,8 @@ const KHUNG_HO_TRO: Record<string, string[]> = {
   'kling-o1-video': ['16:9', '9:16'],
 };
 
-// Model mở sẵn khi khách vào trang: RẺ NHẤT trong nhóm đo được là còn chạy.
-// Trước đây để `kling-2.6` — 75 credit, và ngày 12/09/2026 nguồn trả
-// "Generation failed" cho CẢ bản có tiếng lẫn không tiếng, 3/3 lượt. Khách mở
-// trang, bấm tạo, lỗi ngay ở lượt đầu. `veo3.1-lite` 13 credit, 3/3 lượt xong.
-// 03/10/2026: veo3.1-lite tạm ẩn (nguồn hỏng 11/14 lượt) → mở sẵn veo3.1-fast.
-export const VIDEO_MAC_DINH = 'veo3.1-fast';
+// Model mở sẵn khi khách vào trang: rẻ nhất trong nhóm đang bán (đọc giá thật ở /v1/video/models).
+export const VIDEO_MAC_DINH = 'kling-2.5-turbo';
 
 // Model tạm ẩn khỏi picker: Kling O1 (giá nguồn quá cao) + Motion Control 2.6/3.0
 // (cần studio riêng, giá nguồn chưa ổn). Bỏ khỏi Set này để bật lại.
@@ -121,7 +107,7 @@ export async function layApiKey(): Promise<string> {
  * 11/09/2026, khách bấm hai lần liền và chỉ nhận 402 sau mỗi lần. */
 export async function laySoDu(apiKey: string): Promise<number | null> {
   try {
-    const res = await fetch('/v1/account', { headers: authHeader(apiKey) });
+    const res = await fetch(`${BASE}/account`, { headers: authHeader(apiKey) });
     const body = await res.json().catch(() => null);
     return res.ok && typeof body?.credits === 'number' ? body.credits : null;
   } catch {
